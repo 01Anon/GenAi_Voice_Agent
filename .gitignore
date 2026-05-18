@@ -1,0 +1,29 @@
+# Environment secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# Uploads
+uploads/voices/*.wav
+!uploads/voices/.gitkeep
+
+# Models (large files)
+*.bin
+*.pt
+*.onnx
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

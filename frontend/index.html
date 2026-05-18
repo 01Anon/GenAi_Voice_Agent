@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NOVA - AI Voice Assistant with real-time voice cloning.">
+    <title>NOVA — AI Voice Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- Animated Background Orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header" id="app-header">
+            <div class="header-left">
+                <div class="logo-icon" id="logo-pulse">
+                    <svg viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" stroke="url(#lg)" stroke-width="2.5"/>
+                        <path d="M14 25 L14 15 L20 20 L26 15 L26 25" stroke="url(#lg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <div class="header-title">
+                    <h1>NOVA</h1>
+                    <span class="header-subtitle">AI Voice Assistant</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="connection-status" id="connection-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Disconnected</span>
+                </div>
+                <button class="btn-icon" id="btn-theme" title="Toggle Theme" aria-label="Toggle Theme">
+                    <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                </button>
+                <button class="btn-icon" id="btn-settings" title="Voice Settings" aria-label="Open voice settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <div class="chat-container" id="chat-container">
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message assistant-message welcome-message" id="welcome-msg">
+                        <div class="message-avatar">
+                            <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" fill="url(#ag)"/><path d="M10 20 L10 12 L16 16 L22 12 L22 20" stroke="white" stroke-width="1.5" stroke-linecap="round"/><defs><linearGradient id="ag" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs></svg>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-sender">NOVA</div>
+                            <div class="message-text">Hey there! 👋 I'm <strong>NOVA</strong>, your AI voice assistant. Type a message below, or hit the <strong>microphone</strong> to talk. Upload a voice profile in settings to hear me respond in your voice!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-bar" id="status-bar">
+                <div class="status-bar-inner">
+                    <div class="status-spinner"></div>
+                    <span class="status-bar-text" id="status-bar-text">Ready</span>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area" id="input-area">
+                <div class="input-container">
+                    <textarea id="text-input" class="text-input" placeholder="Type a message or press the mic..." rows="1" aria-label="Chat message input"></textarea>
+                    <div class="input-actions">
+                        <button class="btn-mic" id="btn-mic" title="Hold to speak" aria-label="Voice input">
+                            <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="1" width="6" height="14" rx="3"/><path d="M5 10a7 7 0 0014 0"/><line x1="12" y1="17" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                            <div class="mic-pulse" id="mic-pulse"></div>
+                            <div class="mic-wave" id="mic-wave"><span></span><span></span><span></span><span></span><span></span></div>
+                        </button>
+                        <button class="btn-send" id="btn-send" title="Send message" aria-label="Send message">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Voice Settings Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="settings-modal" role="dialog" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <h2 id="modal-title">🎙️ Voice Settings</h2>
+                <button class="btn-close" id="btn-modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3>Upload Voice Profile</h3>
+                    <p class="settings-desc">Upload a .wav file of your voice (5–30s recommended) for voice cloning.</p>
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-icon">
+                            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 34V14M16 22l8-8 8 8"/><rect x="4" y="30" width="40" height="14" rx="4"/></svg>
+                        </div>
+                        <p class="upload-text">Drag & drop a .wav file here</p>
+                        <p class="upload-subtext">or click to browse</p>
+                        <input type="file" id="voice-file-input" accept=".wav,.mp3,.flac,.ogg,.m4a" hidden>
+                    </div>
+                    <div class="upload-progress" id="upload-progress">
+                        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                        <span class="progress-text" id="progress-text">Uploading...</span>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Available Voices</h3>
+                    <div class="voice-list" id="voice-list">
+                        <div class="voice-empty">No voice profiles uploaded yet</div>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Pipeline Info</h3>
+                    <div class="info-grid">
+                        <div class="info-card"><span class="info-label">STT</span><span class="info-value">Whisper</span></div>
+                        <div class="info-card"><span class="info-label">LLM</span><span class="info-value">Groq Llama 3</span></div>
+                        <div class="info-card"><span class="info-label">TTS</span><span class="info-value">XTTS v2</span></div>
+                        <div class="info-card"><span class="info-label">Cloning</span><span class="info-value">Zero-Shot</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/websocket.js"></script>
+    <script src="/js/recorder.js"></script>
+    <script src="/js/upload.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
