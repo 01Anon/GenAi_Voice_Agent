@@ -85,14 +85,11 @@ Open http://localhost:8000 in your browser.
 
 ---
 
-##🧠 Design Decisions
+## 🧠 Design Decisions
 
-    Hybrid Local + Cloud Pipeline: Keeping Whisper (STT) and XTTS v2 (TTS) local preserves voice privacy and enables zero-shot cloning without per-minute audio API costs, while offloading Llama 3 inference to Groq delivers ~300 tok/s responsiveness without requiring a high-end local GPU for the LLM.
-
-    Modular Service Architecture: Separating routers/ from services/ (STT, LLM, TTS) makes each model swappable independently without rewriting the WebSocket layer.
-
-    Vanilla Frontend with Modular JS: Splitting browser logic into dedicated modules (WebSocket, Recorder, Upload) keeps the UI lightweight and fast to load while avoiding unnecessary React/bundler overhead.
-
+1. **Hybrid Local + Cloud Pipeline:** Keeping Whisper (STT) and XTTS v2 (TTS) local preserves voice privacy and enables zero-shot cloning without per-minute audio API costs, while offloading Llama 3 inference to Groq delivers ~300 tok/s responsiveness without requiring a high-end local GPU for the LLM.
+2. **Modular Service Architecture:** Separating `routers/` from `services/` (`STT`, `LLM`, `TTS`) makes each model swappable independently without rewriting the WebSocket layer.
+3. **Vanilla Frontend with Modular JS:** Splitting browser logic into dedicated modules (`WebSocket`, `Recorder`, `Upload`) keeps the UI lightweight and fast to load while avoiding unnecessary React/bundler overhead.
 ---
 
 ## ⚠️ Ethics Notice
