@@ -38,6 +38,7 @@ A real-time, end-to-end **AI voice assistant with zero-shot voice cloning**. Spe
 ---
 
 # 📦 Project Structure
+```text
 GenAI/
 ├── backend/                   # FastAPI server
 │   ├── main.py                # Application entry point
@@ -49,6 +50,7 @@ GenAI/
 │   ├── css/                   # Glassmorphism dark theme & animations
 │   └── js/                    # Modular JS (WebSocket, Recorder, Upload)
 └── .env.example               # Environment variable template
+```
 
 ---
 
