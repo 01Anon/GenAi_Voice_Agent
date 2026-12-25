@@ -17,13 +17,31 @@ A real-time, end-to-end **AI voice assistant with zero-shot voice cloning**. Spe
 
 ## 🏗️ Architecture
 
-```text
-┌─────────────────────┐        WebSocket        ┌─────────────────────────────────────────┐
-│                     │  ────────────────────►  │            Backend (FastAPI)            │
-│  Frontend (Vanilla) │    Audio / Voice .wav   │                                         │
-│  HTML + CSS + JS    │  ◄────────────────────  │  Whisper STT ─► Groq LLM ─► XTTS v2 TTS │
-│  (Glassmorphism UI) │    Synthesized Audio    │  (Local)       (Llama 3)   (Zero-Shot)  │
-└─────────────────────┘                         └─────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    subgraph Client ["🌐 Frontend (Vanilla HTML/CSS/JS)"]
+        direction TB
+        UI["Glassmorphism UI"]
+        Rec["Mic Recorder"]
+        Upload["Voice Profile Upload (.wav)"]
+    end
+
+    subgraph Server ["⚙️ Backend (FastAPI)"]
+        direction TB
+        WS["WebSocket / REST Router"]
+        
+        subgraph Pipeline ["Real-Time AI Voice Pipeline"]
+            direction LR
+            STT["🗣️ Whisper STT<br/>(Local, Private)"] --> LLM["🧠 Groq LLM<br/>(Llama 3, ~300 tok/s)"] --> TTS["🔊 Coqui XTTS v2<br/>(Zero-Shot Cloning)"]
+        end
+
+        WS --> STT
+        TTS --> WS
+    end
+
+    Rec -- "Audio Stream" --> WS
+    Upload -. "Reference .wav" .-> TTS
+    WS -- "Synthesized Audio" --> UI
 ```
 ---
 
