@@ -24,6 +24,7 @@ A real-time, end-to-end **AI voice assistant with zero-shot voice cloning**. Spe
 │  HTML + CSS + JS    │  ◄────────────────────  │  Whisper STT ─► Groq LLM ─► XTTS v2 TTS │
 │  (Glassmorphism UI) │    Synthesized Audio    │  (Local)       (Llama 3)   (Zero-Shot)  │
 └─────────────────────┘                         └─────────────────────────────────────────┘
+```
 ---
 
 ## 🧰 Tech Stack
