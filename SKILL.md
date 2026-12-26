@@ -1,4 +1,4 @@
----
+
 Name: Genai-voice-agent
 Description: Real-time AI voice assistant with zero-shot voice cloning. Transcribes spoken audio using local OpenAI Whisper STT, generates fast conversational responses via Groq Llama 3, and synthesizes cloned speech from a single .wav reference file using Coqui XTTS v2. Use when a user wants to clone a voice, generate spoken audio from text in a custom voice, or run a voice-to-voice AI assistant pipeline.
 ---
@@ -66,14 +66,17 @@ python scripts/run_pipeline.py \
        
 ---
 
-### If the user's machine does not have Python/GPU resources to run Coqui XTTS v2 or Whisper locally, you may substitute:
-  - STT step → Platform Speech-to-Text tool
-  - TTS step → Platform ElevenLabs voice synthesis tool
-  - Ask the user to approve any per-call tool costs before invoking hosted APIs.
+## Optional: Hosted Tool Fallback 
+
+If the user's machine does not have Python or GPU resources to run Coqui XTTS v2 or Whisper locally, you may substitute:
+
+* **STT step:** Platform Speech-to-Text tool
+* **TTS step:** Platform ElevenLabs voice synthesis tool
+* **Cost approval:** Ask the user to approve any per-call tool costs before invoking hosted APIs.
     
 ---
 
-Example Prompts
+## Example Prompts
 
    1. "Use genai-voice-agent to clone samples/my_voice.wav and read: 'Hello, this is a test of zero-shot voice cloning.'"
 
