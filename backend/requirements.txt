@@ -1,7 +1,7 @@
 # ============================================================
 # GenAI Voice Assistant — Python Dependencies
 # ============================================================
-# Install: pip install -r requirements.txt
+# Install: pip install -r backend/requirements.txt
 # ============================================================
 
 # --- Web Framework ---
@@ -11,19 +11,22 @@ python-multipart==0.0.20
 websockets==14.1
 
 # --- LLM ---
-groq==0.15.0
+groq>=1.7.0
 
 # --- Speech-to-Text (STT) ---
 faster-whisper==1.1.0
+openai-whisper
 # Note: faster-whisper uses CTranslate2 under the hood
 # For GPU: pip install nvidia-cublas-cu12 nvidia-cudnn-cu12
 
 # --- Text-to-Speech (TTS) ---
-TTS==0.22.0
+torch
+torchaudio
+coqui-tts[codec]
 
 # --- Audio Processing ---
 soundfile==0.13.1
-numpy==1.26.4
+numpy
 pydub==0.25.1
 
 # --- Configuration ---

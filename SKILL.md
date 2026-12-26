@@ -14,7 +14,7 @@ A headless voice cloning and conversational AI skill built on local OpenAI Whisp
 
 ## Prerequisites & Setup
 Before running the scripts, verify that the environment has:
-1. **Python 3.10+** installed with dependencies from `requirements.txt` (e.g., `TTS`, `openai-whisper`, `groq`, `torch`, `soundfile`).
+1. **Python 3.10+** installed with dependencies from `backend/requirements.txt` (e.g., `pip install -r backend/requirements.txt`).
 2. **FFmpeg** installed and available on the system `PATH` (required by Whisper and audio conversion utilities).
 3. **Environment variable:** `GROQ_API_KEY` set for LLM responses (only required if using the conversational/LLM step).
 4. **Hardware note:** Coqui XTTS v2 runs significantly faster with a CUDA-capable GPU, though CPU fallback works for short clips.
@@ -49,7 +49,7 @@ Use when the user provides a spoken query or wants Groq Llama 3 to answer before
 python scripts/run_pipeline.py \
   --input_audio "<path/to/user_query.wav>" \
   --speaker_wav "<path/to/reference.wav>" \
-  --model "llama3-8b-8192" \
+  --model "openai/gpt-oss-20b" \
   --output "<path/to/output.wav>"
   
 ```
