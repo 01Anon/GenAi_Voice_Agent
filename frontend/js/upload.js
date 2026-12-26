@@ -3,6 +3,8 @@
  * Handles drag-and-drop and file browser uploads.
  */
 
+const UPLOAD_API_BASE = 'http://localhost:8000';
+
 class VoiceUploader {
     constructor(elements, onUploadComplete) {
         this.elements = elements;
@@ -53,7 +55,7 @@ class VoiceUploader {
                     else { try { reject(new Error(JSON.parse(xhr.responseText).detail)); } catch { reject(new Error(`HTTP ${xhr.status}`)); } }
                 });
                 xhr.addEventListener('error', () => reject(new Error('Network error')));
-                xhr.open('POST', '/api/upload-voice');
+                xhr.open('POST', `${UPLOAD_API_BASE}/api/upload-voice`);
                 xhr.send(formData);
             });
             progressFill.style.width = '100%';
@@ -72,7 +74,7 @@ class VoiceUploader {
 
 async function loadVoiceList(listContainer, selectedVoice, onSelect, onDelete) {
     try {
-        const res = await fetch('/api/voices');
+        const res = await fetch(`${UPLOAD_API_BASE}/api/voices`);
         const data = await res.json();
         if (data.voices.length === 0) { listContainer.innerHTML = '<div class="voice-empty">No voice profiles uploaded yet</div>'; return; }
         listContainer.innerHTML = data.voices.map((v) => `

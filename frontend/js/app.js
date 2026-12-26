@@ -6,6 +6,9 @@
  * Manages the chat UI, message rendering, and audio playback.
  */
 
+const API_BASE = 'http://localhost:8000';
+const WS_URL = 'ws://localhost:8000/ws/voice';
+
 document.addEventListener('DOMContentLoaded', () => {
     // ── DOM Element References ────────────────────────────────
     const chatMessages = document.getElementById('chat-messages');
@@ -48,8 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let isProcessing = false;
 
     // ── WebSocket Setup ───────────────────────────────────────
-    const wsUrl = `ws://${window.location.host}/ws/voice`;
-    const wsManager = new WebSocketManager(wsUrl, {
+    const wsManager = new WebSocketManager(WS_URL, {
         onConnect: () => {
             connectionStatus.classList.add('connected');
             connectionStatus.querySelector('.status-text').textContent = 'Connected';
@@ -192,7 +194,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showStatus('🧠 Thinking...');
         isProcessing = true;
         try {
-            const res = await fetch('/api/chat', {
+            const res = await fetch(`${API_BASE}/api/chat`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: text, voice_name: selectedVoice }),
@@ -202,7 +204,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 addMessage('assistant', data.response);
                 if (data.audio_url) {
                     const lastMsg = chatMessages.lastElementChild;
-                    appendAudioToMessage(lastMsg, data.audio_url);
+                    const audioSrc = data.audio_url.startsWith('http')
+                        ? data.audio_url
+                        : `${API_BASE}${data.audio_url}`;
+                    appendAudioToMessage(lastMsg, audioSrc);
                 }
             } else {
                 addSystemMessage(`⚠️ ${data.detail || 'Request failed'}`);
@@ -326,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Delete voice
                 if (!confirm(`Delete voice "${voiceName}"?`)) return;
                 try {
-                    await fetch(`/api/voices/${voiceName}`, { method: 'DELETE' });
+                    await fetch(`${API_BASE}/api/voices/${voiceName}`, { method: 'DELETE' });
                     if (selectedVoice === voiceName) selectedVoice = null;
                     refreshVoiceList();
                 } catch (err) {
