@@ -57,9 +57,9 @@ python scripts/run_pipeline.py \
 
 ## Guidelines & Safety
 
-    Confirm before overwriting: Check if the --output file already exists before running the script.
-    Consent check: Only clone voices the user has permission to use (e.g., their own .wav recording or a licensed/public-domain sample).
-    Error handling:
+   Confirm before overwriting: Check if the --output file already exists before running the script.
+   Consent check: Only clone voices the user has permission to use (e.g., their own .wav recording or a licensed/public-domain sample).
+   Error handling:
       - If GROQ_API_KEY is missing in Mode 2, prompt the user to export it rather than hardcoding credentials.
       - If the reference .wav is noisy or too short (< 3 seconds), suggest trimming or providing a cleaner sample for better cloning quality.
       - If the output fails due to missing model weights, note that Whisper and Coqui XTTS v2 download their weights automatically on first run.
@@ -74,6 +74,6 @@ python scripts/run_pipeline.py \
 
 Example Prompts
 
-    1. "Use genai-voice-agent to clone samples/my_voice.wav and read: 'Hello, this is a test of zero-shot voice cloning.'"
+   1. "Use genai-voice-agent to clone samples/my_voice.wav and read: 'Hello, this is a test of zero-shot voice cloning.'"
 
-    2. "Transcribe query.wav, generate a concise answer with Groq Llama 3, and speak the reply using samples/narrator.wav."
+   2. "Transcribe query.wav, generate a concise answer with Groq Llama 3, and speak the reply using samples/narrator.wav."
