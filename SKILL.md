@@ -57,12 +57,12 @@ python scripts/run_pipeline.py \
 
 ## Guidelines & Safety
 
-   Confirm before overwriting: Check if the --output file already exists before running the script.
-   Consent check: Only clone voices the user has permission to use (e.g., their own .wav recording or a licensed/public-domain sample).
-   Error handling:
-    - If GROQ_API_KEY is missing in Mode 2, prompt the user to export it rather than hardcoding credentials.
-    - If the reference .wav is noisy or too short (< 3 seconds), suggest trimming or providing a cleaner sample for better cloning quality.
-    - If the output fails due to missing model weights, note that Whisper and Coqui XTTS v2 download their weights automatically on first run.
+* **Confirm before overwriting:** Check if the `--output` file already exists before running the script.
+* **Consent check:** Only clone voices the user has permission to use (e.g., their own `.wav` recording or a licensed/public-domain sample).
+* **Error handling:**
+  * If `GROQ_API_KEY` is missing in Mode 2, prompt the user to export it rather than hardcoding credentials.
+  * If the reference `.wav` is noisy or too short (< 3 seconds), suggest trimming or providing a cleaner sample for better cloning quality.
+  * If the output fails due to missing model weights, note that Whisper and Coqui XTTS v2 download their weights automatically on first run.
        
 ---
 
