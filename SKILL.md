@@ -1,4 +1,4 @@
-
+---
 Name: Genai-voice-agent
 Description: Real-time AI voice assistant with zero-shot voice cloning. Transcribes spoken audio using local OpenAI Whisper STT, generates fast conversational responses via Groq Llama 3, and synthesizes cloned speech from a single .wav reference file using Coqui XTTS v2. Use when a user wants to clone a voice, generate spoken audio from text in a custom voice, or run a voice-to-voice AI assistant pipeline.
 ---
