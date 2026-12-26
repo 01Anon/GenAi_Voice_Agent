@@ -78,6 +78,5 @@ If the user's machine does not have Python or GPU resources to run Coqui XTTS v2
 
 ## Example Prompts
 
-   1. "Use genai-voice-agent to clone samples/my_voice.wav and read: 'Hello, this is a test of zero-shot voice cloning.'"
-
-   2. "Transcribe query.wav, generate a concise answer with Groq Llama 3, and speak the reply using samples/narrator.wav."
+1. *"Use `genai-voice-agent` to clone `samples/my_voice.wav` and read: 'Hello, this is a test of zero-shot voice cloning.'"*
+2. *"Transcribe `query.wav`, generate a concise answer with Groq Llama 3, and speak the reply using `samples/narrator.wav`."*
